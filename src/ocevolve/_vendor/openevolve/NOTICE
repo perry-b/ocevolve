@@ -1,0 +1,38 @@
+Vendored subset of OpenEvolve
+=============================
+
+Source:   https://github.com/algorithmicsuperintelligence/openevolve
+Version:  0.2.27
+Commit:   80945ed82886d5c4ff2f3d22436765d50cb61266
+License:  Apache License 2.0 (see LICENSE in this directory)
+
+This directory contains a minimal, vendored copy of OpenEvolve's program
+database so that ocevolve can reuse its MAP-Elites + islands + migration +
+sampling machinery (DESIGN.md §3, §9 "fork-and-swap").
+
+Files and their relationship to upstream:
+
+- database.py          Verbatim copy of openevolve/database.py, EXCEPT the
+                       intra-package imports were rewritten to be relative
+                       within this vendored package:
+                         from openevolve.config            -> from .config
+                         from openevolve.utils.code_utils   -> from .utils.code_utils
+                         from openevolve.utils.metrics_utils-> from .utils.metrics_utils
+                         from openevolve.embedding          -> from .embedding
+                         from openevolve.novelty_judge      -> from .novelty_judge
+- config.py            Trimmed: only the `DatabaseConfig` dataclass is kept
+                       (upstream also defines LLM/prompt/evaluator/top-level
+                       Config and depends on dacite/yaml — not needed here).
+- utils/code_utils.py  Verbatim.
+- utils/metrics_utils.py  Verbatim.
+- novelty_judge.py     Verbatim (two prompt-string constants; only imported on
+                       the LLM-novelty path, which ocevolve never enables).
+- embedding.py         STUB. Upstream imports `openai` at module load and
+                       provides an EmbeddingClient for embedding-based novelty.
+                       ocevolve never enables that path, but database.py imports
+                       the name in __init__, so this stub satisfies the import
+                       without the openai dependency and raises if instantiated.
+
+ocevolve does not modify the algorithms; it adapts via configuration
+(diversity_metric="feature_based", metric-based feature_dimensions, embedding
+and novelty left off) in src/ocevolve/database.py.

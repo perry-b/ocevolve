@@ -1,0 +1,81 @@
+# Example ocevolve config, pointing at the bundled prime_sieve target.
+# See DESIGN.md for the rationale behind each section and the non-negotiable
+# constraints (genome=commit, serial execution, etc.).
+
+target:
+  path: examples/prime_sieve
+  start_ref: HEAD
+  protected_paths:
+    - "tests/**"
+    - "evaluate.py"
+
+goal:
+  metric: runtime_ms
+  direction: minimize
+  target_value: 50.0  # early-stop once a candidate beats 50ms
+
+budget:
+  max_iterations: 50
+
+islands:
+  count: 3
+  population_size: 20
+  migration_interval: 10
+  migration_rate: 0.1
+
+map_elites:
+  features:
+    - metric: code_size_bytes
+      bins: 10
+      min: 200
+      max: 5000
+    - metric: runtime_ms
+      bins: 10
+      min: 0
+      max: 5000
+
+mutation:
+  max_diff_lines: 200
+  max_files_changed: 5
+  prompt_template_path: prompts/default.md
+  inspirations:
+    top_performers: 2
+    diverse_outliers: 2
+
+opencode:
+  host: 127.0.0.1
+  port: 4096
+  request_timeout_seconds: 600
+  models:
+    - provider: anthropic
+      name: claude-sonnet-4-6
+      weight: 1.0
+
+evaluator:
+  command: ["python", "evaluate.py"]
+  cwd_relative_to_target: "."
+  timeout_seconds: 60
+  output: stdout_json
+
+checkpoint:
+  dir: .evolve/checkpoints
+  interval: 5
+
+sandbox:
+  enabled: false
+  kind: none
+  # To run the evaluator in an isolated, network-less container:
+  # enabled: true
+  # kind: docker
+  # image: python:3.11-slim
+  # network: none
+  # memory: 512m
+  # cpus: 1.0
+
+anti_cheat:
+  clean_harness: true        # score from a fresh checkout; restore protected paths from start
+  verify_checksums: true     # content-hash the protected harness against start
+  revalidate_suspicious: true
+  suspicious_factor: 10.0     # re-validate a child that improves on its parent by >= 10x
+  revalidation_runs: 2
+  revalidation_tolerance: 0.25

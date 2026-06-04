@@ -1,0 +1,23 @@
+ocevolve
+Copyright 2026 Perry Bechtle
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------
+Third-party components
+------------------------------------------------------------------------
+
+This project includes a vendored subset of OpenEvolve, used under the
+Apache License 2.0:
+
+  Component:  OpenEvolve (program database / MAP-Elites + islands)
+  Location:   src/ocevolve/_vendor/openevolve/
+  Source:     https://github.com/algorithmicsuperintelligence/openevolve
+  License:    Apache License 2.0
+              see src/ocevolve/_vendor/openevolve/LICENSE
+  Notice:     see src/ocevolve/_vendor/openevolve/NOTICE
+
+The vendored files retain their original Apache-2.0 license and NOTICE. A
+summary of the modifications made when vendoring is recorded in that NOTICE
+file (imports rewritten to be relative, config trimmed to DatabaseConfig, the
+embedding client stubbed out).

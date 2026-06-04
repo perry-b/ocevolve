@@ -7,7 +7,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11+-blue.svg">
-  <img alt="Status: core complete" src="https://img.shields.io/badge/status-core%20complete-brightgreen.svg">
+  <img alt="Status: in progress" src="https://img.shields.io/badge/status-in%20progress-yellow.svg">
   <img alt="Execution: serial" src="https://img.shields.io/badge/execution-serial-orange.svg">
 </p>
 
